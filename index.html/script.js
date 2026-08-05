@@ -1,107 +1,33 @@
 /* ==========================================
    StudentOS
-   Version 0.3
+   Version: Core v1
    Core Engine
 ========================================== */
-
-/* ------------------------------
-   Helpers
------------------------------- */
-
-const $ = id => document.getElementById(id);
-
-const STORAGE_KEY = CONFIG.storageKey;
-
-/* ------------------------------
-   Default Database
------------------------------- */
-
-const DEFAULT_DATA = {
-
-    profile: {
-
-        name: "Huzaifa",
-
-        theme: "dark"
-
-    },
-
-    attendance: [],
-
-    planner: [],
-
-    exams: [],
-
-    habits: [],
-
-    expenses: [],
-
-    shopping: [],
-
-    notes: []
-
-};
-
-/* ------------------------------
-   App Data
------------------------------- */
-
-let StudentOS = loadData();
-
-/* ------------------------------
-   Storage
------------------------------- */
-
-function loadData(){
-
-    const saved = localStorage.getItem(STORAGE_KEY);
-
-    if(saved){
-
-        return JSON.parse(saved);
-
-    }
-
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(DEFAULT_DATA)
-    );
-
-    return structuredClone(DEFAULT_DATA);
-
-}
-
-function saveData(){
-
-    localStorage.setItem(
-        STORAGE_KEY,
-        JSON.stringify(StudentOS)
-    );
-
-}
 
 /* ------------------------------
    Greeting
 ------------------------------ */
 
-function updateGreeting(){
+function updateGreeting() {
 
     const hour = new Date().getHours();
 
     let greeting = "Good Evening";
 
-    if(hour < 12){
+    if (hour < 12) {
 
         greeting = "Good Morning";
 
-    }else if(hour < 17){
+    } else if (hour < 17) {
 
         greeting = "Good Afternoon";
 
     }
 
-    $("greeting").textContent =
-        `${greeting}, ${StudentOS.profile.name} 👋`;
+    const profile = AppState.get("profile") || {};
+
+    Utils.$("#greeting").textContent =
+        `${greeting}, ${profile.name || "Student"} 👋`;
 
 }
 
@@ -109,36 +35,57 @@ function updateGreeting(){
    Date
 ------------------------------ */
 
-function updateDate(){
+function updateDate() {
 
     const today = new Date();
 
-    $("todayDate").textContent =
-        today.toLocaleDateString("en-IN",{
+    Utils.$("#todayDate").textContent =
+        today.toLocaleDateString("en-IN", {
 
-            weekday:"long",
+            weekday: "long",
 
-            day:"numeric",
+            day: "numeric",
 
-            month:"long",
+            month: "long",
 
-            year:"numeric"
+            year: "numeric"
 
         });
 
 }
 
 /* ------------------------------
-   Init
+   Initialize Application
 ------------------------------ */
 
-function init(){
+function init() {
+
+    /*
+        Initialize application state.
+        Storage loads data into AppState.
+    */
+
+    Storage.load();
+
+    /*
+        Initialize modules.
+    */
 
     Subjects.load();
+
+    Subjects.render();
+
+    /*
+        Update UI.
+    */
 
     updateGreeting();
 
     updateDate();
+
+    /*
+        Render Lucide icons.
+    */
 
     lucide.createIcons();
 
@@ -150,13 +97,14 @@ document.addEventListener(
     "DOMContentLoaded",
     init
 );
+
 /* ===========================
    SUBJECT MODAL
 =========================== */
 
-const modal = $("subjectModal");
+const modal = Utils.$("#subjectModal");
 
-$("createSubjectBtn").onclick = () => {
+Utils.$("#createSubjectBtn").onclick = () => {
 
     modal.classList.remove("hidden");
 
@@ -164,7 +112,7 @@ $("createSubjectBtn").onclick = () => {
 
 };
 
-$("cancelSubject").onclick = () => {
+Utils.$("#cancelSubject").onclick = () => {
 
     modal.classList.add("hidden");
 

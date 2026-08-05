@@ -1,12 +1,30 @@
 /* =====================================================
    StudentOS
    Module: Subjects
-   Version: 0.4
+   Version: Core v1
 ===================================================== */
 
 const Subjects = {
 
-    list: [],
+    /* ---------------------------------------
+       Subjects Collection
+    --------------------------------------- */
+
+    get list() {
+
+        const subjects = AppState.get("subjects");
+
+        return Array.isArray(subjects)
+            ? subjects
+            : [];
+
+    },
+
+    set list(value) {
+
+        AppState.set("subjects", value);
+
+    },
 
     /* ---------------------------------------
        Load Subjects
@@ -14,9 +32,17 @@ const Subjects = {
 
     load() {
 
-        const data = localStorage.getItem("studentos-subjects");
+        let subjects = AppState.get("subjects");
 
-        this.list = data ? JSON.parse(data) : [];
+        if (!Array.isArray(subjects)) {
+
+            subjects = [];
+
+            AppState.set("subjects", subjects);
+
+        }
+
+        return subjects;
 
     },
 
@@ -26,26 +52,7 @@ const Subjects = {
 
     save() {
 
-        localStorage.setItem(
-            "studentos-subjects",
-            JSON.stringify(this.list)
-        );
-
-    },
-
-    /* ---------------------------------------
-       Generate Initials
-    --------------------------------------- */
-
-    getInitials(name) {
-
-        return name
-            .trim()
-            .split(" ")
-            .map(word => word[0])
-            .join("")
-            .substring(0, 2)
-            .toUpperCase();
+        Storage.save();
 
     },
 
@@ -80,7 +87,7 @@ const Subjects = {
 
         const subject = {
 
-            id: crypto.randomUUID(),
+            id: Utils.generateId(),
 
             info: {
 
@@ -100,7 +107,7 @@ const Subjects = {
 
                 color: this.getNextColor(),
 
-                initials: this.getInitials(data.name)
+                initials: Utils.getInitials(data.name)
 
             },
 
@@ -132,11 +139,51 @@ const Subjects = {
 
         };
 
-        this.list.push(subject);
+        const subjects = [...this.list];
+
+        subjects.push(subject);
+
+        this.list = subjects;
 
         this.save();
 
         return subject;
+
+    },
+
+    /* ---------------------------------------
+       Update Subject
+    --------------------------------------- */
+
+    update(id, updates) {
+
+        const subjects = [...this.list];
+
+        const index = subjects.findIndex(
+
+            subject => subject.id === id
+
+        );
+
+        if (index === -1) {
+
+            return null;
+
+        }
+
+        subjects[index] = {
+
+            ...subjects[index],
+
+            ...updates
+
+        };
+
+        this.list = subjects;
+
+        this.save();
+
+        return subjects[index];
 
     },
 
@@ -218,9 +265,10 @@ const Subjects = {
 
         <p>🕒 ${subject.schedule.time || "--:--"}</p>
 
-        <p>📅 ${subject.schedule.days.length
-            ? subject.schedule.days.join(", ")
-            : "No Schedule"
+        <p>📅 ${
+            subject.schedule.days.length
+                ? subject.schedule.days.join(", ")
+                : "No Schedule"
         }</p>
 
     </div>
@@ -253,23 +301,33 @@ const Subjects = {
 
         if (!grid) return;
 
-        grid.innerHTML = "";
-
         if (this.list.length === 0) {
 
-            empty.style.display = "block";
+            grid.innerHTML = "";
+
+            if (empty) {
+
+                empty.style.display = "block";
+
+            }
 
             return;
 
         }
 
-        empty.style.display = "none";
+        if (empty) {
 
-        this.list.forEach(subject => {
+            empty.style.display = "none";
 
-            grid.innerHTML += this.card(subject);
+        }
 
-        });
+        const html = this.list
+
+            .map(subject => this.card(subject))
+
+            .join("");
+
+        grid.innerHTML = html;
 
     }
 
