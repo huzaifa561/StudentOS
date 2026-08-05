@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>StudentOS</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- App -->
+
+    <div id="app" class="flex h-screen bg-zinc-950 text-white">
+
+        <!-- Sidebar -->
+
+        <aside class="hidden lg:flex w-72 flex-col border-r border-zinc-800 sidebar">
+
+            <!-- Logo -->
+
+            <div class="p-8">
+
+                <h1 class="text-3xl font-bold tracking-tight">
+
+                    StudentOS
+
+                </h1>
+
+                <p class="text-zinc-400 mt-2">
+
+                    Your second brain
+
+                </p>
+
+            </div>
+
+            <!-- Navigation -->
+
+            <nav class="flex-1 px-4 space-y-2">
+
+                <button class="nav-item active">
+
+                    <i data-lucide="house"></i>
+
+                    <span>Today</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="graduation-cap"></i>
+
+                    <span>Attendance</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="calendar-days"></i>
+
+                    <span>Planner</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="file-text"></i>
+
+                    <span>Exams</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="flame"></i>
+
+                    <span>Habits</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="wallet"></i>
+
+                    <span>Money</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="shopping-cart"></i>
+
+                    <span>Shopping</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="brain"></i>
+
+                    <span>Brain Dump</span>
+
+                </button>
+
+                <button class="nav-item">
+
+                    <i data-lucide="settings"></i>
+
+                    <span>Settings</span>
+
+                </button>
+
+            </nav>
+
+            <div class="p-6 text-sm text-zinc-500">
+
+                StudentOS v0.1
+
+            </div>
+
+        </aside>
+
+        <!-- Main -->
+
+        <div class="flex-1 flex flex-col overflow-hidden">
+
+            <!-- Topbar -->
+
+            <header class="h-20 border-b border-zinc-800 flex items-center justify-between px-8 topbar">
+
+                <div>
+
+                    <h2 class="text-2xl font-bold">
+
+                        Today
+
+                    </h2>
+
+                    <p class="text-zinc-400">
+
+                        One step at a time.
+
+                    </p>
+
+                </div>
+
+                <div class="flex gap-3">
+
+                    <button class="icon-button">
+
+                        <i data-lucide="search"></i>
+
+                    </button>
+
+                    <button class="icon-button">
+
+                        <i data-lucide="moon-star"></i>
+
+                    </button>
+
+                    <button class="icon-button">
+
+                        <i data-lucide="user-round"></i>
+
+                    </button>
+
+                </div>
+
+            </header>
+
+            <!-- Main Content -->
+
+            <main class="flex-1 overflow-y-auto p-8">
+
+                <div class="welcome-card">
+
+                    <h1 id="greeting" class="text-4xl font-bold">
+
+                        Loading...
+
+                    </h1>
+
+                    <p id="todayDate" class="text-zinc-400 mt-2">
+
+                        Loading...
+
+                    </p>
+
+                </div>
+
+                <!-- ===========================
+     SUBJECT MANAGER
+============================ -->
+
+<section id="subjectsPage" class="mt-10">
+
+    <div class="flex items-center justify-between mb-8">
+
+        <div>
+
+            <h2 class="text-3xl font-bold">
+
+                📚 Subjects
+
+            </h2>
+
+            <p class="text-zinc-400 mt-2">
+
+                Every subject becomes its own workspace.
+
+            </p>
+
+        </div>
+
+        <button
+            id="createSubjectBtn"
+            class="px-6 py-3 rounded-xl bg-blue-600 hover:bg-blue-500 transition">
+
+            ✨ Create Workspace
+
+        </button>
+
+    </div>
+
+    <!-- Empty State -->
+
+    <div
+        id="emptySubjects"
+        class="dashboard-card text-center p-12">
+
+        <h3 class="text-2xl font-bold">
+
+            No Subjects Yet
+
+        </h3>
+
+        <p class="text-zinc-400 mt-4">
+
+            Everything starts with your first subject.
+
+        </p>
+
+    </div>
+
+    <!-- Subject Grid -->
+
+    <div
+        id="subjectGrid"
+        class="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mt-8">
+
+    </div>
+
+</section>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <!-- Floating Action Button -->
+
+    <button id="fab">
+
+        <i data-lucide="plus"></i>
+
+    </button>
+    <!-- ===========================
+     CREATE SUBJECT MODAL
+============================ -->
+
+<div
+id="subjectModal"
+class="fixed inset-0 bg-black/70 hidden items-center justify-center z-50">
+
+<div
+class="bg-zinc-900 rounded-3xl p-8 w-full max-w-lg border border-zinc-700">
+
+<h2 class="text-2xl font-bold mb-6">
+
+Create Workspace
+
+</h2>
+
+<div class="space-y-5">
+
+<input
+id="subjectName"
+type="text"
+placeholder="Subject Name"
+class="w-full p-4 rounded-xl bg-zinc-800 border border-zinc-700">
+
+<input
+id="subjectTeacher"
+type="text"
+placeholder="Teacher (optional)"
+class="w-full p-4 rounded-xl bg-zinc-800 border border-zinc-700">
+
+<input
+id="subjectRoom"
+type="text"
+placeholder="Room (optional)"
+class="w-full p-4 rounded-xl bg-zinc-800 border border-zinc-700">
+
+<input
+id="subjectTime"
+type="time"
+class="w-full p-4 rounded-xl bg-zinc-800 border border-zinc-700">
+
+</div>
+
+<div class="flex justify-end gap-4 mt-8">
+
+<button
+id="cancelSubject"
+
+class="px-5 py-3 rounded-xl bg-zinc-700">
+
+Cancel
+
+</button>
+
+<button
+id="saveSubject"
+
+class="px-5 py-3 rounded-xl bg-blue-600">
+
+Create
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+  <script src="config.js"></script>
+<script src="modules/subjects.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
