@@ -119,3 +119,41 @@ Utils.$("#cancelSubject").onclick = () => {
     modal.classList.remove("flex");
 
 };
+/* ===========================
+   CREATE SUBJECT
+=========================== */
+
+Utils.$("#saveSubject").onclick = () => {
+
+    const name = Utils.$("#subjectName").value.trim();
+    const teacher = Utils.$("#subjectTeacher").value.trim();
+    const room = Utils.$("#subjectRoom").value.trim();
+    const time = Utils.$("#subjectTime").value;
+
+    if (!name) {
+        alert("Please enter a subject name.");
+        return;
+    }
+
+    Subjects.create({
+        name,
+        teacher,
+        room,
+        time,
+        days: []
+    });
+
+    Subjects.render();
+
+    // Close modal
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+
+    // Clear form
+    Utils.$("#subjectName").value = "";
+    Utils.$("#subjectTeacher").value = "";
+    Utils.$("#subjectRoom").value = "";
+    Utils.$("#subjectTime").value = "";
+
+    console.log("Subject Created Successfully!");
+};
