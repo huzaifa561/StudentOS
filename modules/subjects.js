@@ -227,7 +227,9 @@ const Subjects = {
 
         return `
 
-<div class="dashboard-card">
+<div
+class="dashboard-card cursor-pointer hover:border-blue-500 transition"
+onclick="Workspace.open('${subject.id}')">
 
     <div class="flex items-center gap-4">
 
