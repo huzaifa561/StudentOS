@@ -157,3 +157,30 @@ Utils.$("#saveSubject").onclick = () => {
 
     console.log("Subject Created Successfully!");
 };
+/* ===========================
+   BACK BUTTON
+=========================== */
+
+Utils.$("#backToDashboard").onclick = () => {
+
+    Workspace.close();
+
+};
+/* ===========================
+   WORKSPACE TABS
+=========================== */
+
+Utils.$$(".workspace-tab")
+.forEach(button=>{
+
+    button.onclick=()=>{
+
+        Workspace.switchTab(
+
+            button.dataset.tab
+
+        );
+
+    };
+
+});

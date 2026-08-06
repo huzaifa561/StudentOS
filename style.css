@@ -262,3 +262,28 @@ body{
     }
 
 }
+.workspace-tab{
+
+    padding:12px 22px;
+
+    border-radius:14px;
+
+    background:#27272a;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.workspace-tab:hover{
+
+    background:#3b82f6;
+
+}
+
+.workspace-tab.active{
+
+    background:#2563eb;
+
+}
