@@ -184,3 +184,39 @@ Utils.$$(".workspace-tab")
     };
 
 });
+/* ======================================================
+   Mobile Navigation
+   Sprint 2
+====================================================== */
+
+const mobileMenuButton =
+    Utils.$("#mobileMenuButton");
+
+const sidebar =
+    Utils.$(".sidebar");
+
+if (mobileMenuButton && sidebar) {
+
+    mobileMenuButton.addEventListener("click", () => {
+
+        sidebar.classList.toggle("mobile-open");
+
+    });
+
+}
+const mobileNavItems =
+    Utils.$$(".nav-item");
+
+mobileNavItems.forEach(item => {
+
+    item.addEventListener("click", () => {
+
+        if (window.innerWidth <= 640) {
+
+            sidebar.classList.remove("mobile-open");
+
+        }
+
+    });
+
+});
