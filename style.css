@@ -591,8 +591,11 @@ body{
 @media (max-width: 640px) {
 
     .mobile-nav-backdrop {
+        display: block;
+
         position: fixed;
         inset: 0;
+
         z-index: 999;
 
         background: rgba(0, 0, 0, 0.55);
