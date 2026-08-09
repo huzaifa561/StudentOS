@@ -579,3 +579,33 @@ body{
     }
 
 }
+/* ======================================================
+   Mobile Navigation Backdrop
+   Sprint 2
+====================================================== */
+
+.mobile-nav-backdrop {
+    display: none;
+}
+
+@media (max-width: 640px) {
+
+    .mobile-nav-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 999;
+
+        background: rgba(0, 0, 0, 0.55);
+
+        opacity: 0;
+        pointer-events: none;
+
+        transition: opacity 250ms ease;
+    }
+
+    .mobile-nav-backdrop.active {
+        opacity: 1;
+        pointer-events: auto;
+    }
+
+}
