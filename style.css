@@ -287,3 +287,251 @@ body{
     background:#2563eb;
 
 }
+/* ======================================================
+   StudentOS
+   Mobile Foundation
+   Sprint 1
+====================================================== */
+
+@media (max-width: 640px) {
+
+    /* ---------------------------------------
+       Global Mobile Foundation
+    --------------------------------------- */
+
+    html,
+    body {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: hidden;
+    }
+
+    body {
+        min-width: 0;
+    }
+
+    #app {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* ---------------------------------------
+       Main Application Area
+    --------------------------------------- */
+
+    .topbar {
+        height: auto !important;
+        min-height: 72px;
+        padding: 14px 16px !important;
+        gap: 12px;
+    }
+
+    .topbar > div:first-child {
+        min-width: 0;
+    }
+
+    .topbar h2 {
+        font-size: 1.35rem;
+    }
+
+    .topbar p {
+        font-size: 0.85rem;
+    }
+
+    .topbar .flex {
+        gap: 8px;
+    }
+
+
+    /* ---------------------------------------
+       Topbar Buttons
+    --------------------------------------- */
+
+    .icon-button {
+        width: 42px;
+        height: 42px;
+        border-radius: 13px;
+        flex-shrink: 0;
+    }
+
+
+    /* ---------------------------------------
+       Main Content
+    --------------------------------------- */
+
+    main {
+        padding: 16px !important;
+        min-width: 0;
+        width: 100%;
+    }
+
+
+    /* ---------------------------------------
+       Welcome Card
+    --------------------------------------- */
+
+    .welcome-card {
+        padding: 24px 20px;
+        border-radius: 20px;
+    }
+
+    .welcome-card h1 {
+        font-size: 2rem !important;
+        line-height: 1.15;
+    }
+
+
+    /* ---------------------------------------
+       Dashboard Cards
+    --------------------------------------- */
+
+    .dashboard-card {
+        padding: 20px;
+        min-height: 0;
+        border-radius: 20px;
+    }
+
+    .dashboard-card:hover {
+        transform: none;
+    }
+
+
+    /* ---------------------------------------
+       Workspace
+    --------------------------------------- */
+
+    #workspacePage {
+        width: 100%;
+        max-width: 100% !important;
+        margin: 0;
+    }
+
+    #workspacePage > .dashboard-card {
+        padding: 20px;
+    }
+
+    #workspaceTitle {
+        font-size: 2rem !important;
+        line-height: 1.1;
+        overflow-wrap: anywhere;
+    }
+
+
+    /* ---------------------------------------
+       Workspace Info Cards
+    --------------------------------------- */
+
+    #workspacePage .grid {
+        width: 100%;
+    }
+
+    #workspacePage .grid > .dashboard-card {
+        min-width: 0;
+    }
+
+
+    /* ---------------------------------------
+       Workspace Tabs
+    --------------------------------------- */
+
+    .workspace-tab {
+        padding: 10px 14px;
+        border-radius: 12px;
+        font-size: 0.9rem;
+        white-space: nowrap;
+    }
+
+
+    /* ---------------------------------------
+       Workspace Content
+    --------------------------------------- */
+
+    #workspaceContent {
+        width: 100%;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+
+    /* ---------------------------------------
+       Floating Action Button
+    --------------------------------------- */
+
+    #fab {
+        width: 58px;
+        height: 58px;
+        right: 18px;
+        bottom: 18px;
+    }
+
+
+    /* ---------------------------------------
+       Buttons
+    --------------------------------------- */
+
+    button {
+        touch-action: manipulation;
+    }
+
+
+    /* ---------------------------------------
+       Subject / Resource Grids
+    --------------------------------------- */
+
+    #subjectGrid,
+    #workspaceContent .grid {
+        width: 100%;
+        min-width: 0;
+    }
+
+
+    /* ---------------------------------------
+       Modals
+    --------------------------------------- */
+
+    #subjectModal,
+    #resourceModal {
+        padding: 12px;
+    }
+
+    #subjectModal > div,
+    #resourceModal > div {
+        width: 100%;
+        max-width: 100%;
+        max-height: calc(100vh - 24px);
+        overflow-y: auto;
+        border-radius: 24px;
+        padding: 24px 18px;
+    }
+
+
+    /* ---------------------------------------
+       Modal Inputs
+    --------------------------------------- */
+
+    #subjectModal input,
+    #resourceModal input,
+    #resourceModal textarea,
+    #resourceModal select {
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+    }
+
+
+    /* ---------------------------------------
+       Modal Buttons
+    --------------------------------------- */
+
+    #subjectModal .flex.justify-end,
+    #resourceModal .flex.justify-end {
+        gap: 10px;
+    }
+
+    #subjectModal .flex.justify-end button,
+    #resourceModal .flex.justify-end button {
+        flex: 1;
+    }
+
+}
