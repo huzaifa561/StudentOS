@@ -184,6 +184,7 @@ Utils.$$(".workspace-tab")
     };
 
 });
+
 /* ======================================================
    Mobile Navigation
    Sprint 2
@@ -195,15 +196,56 @@ const mobileMenuButton =
 const sidebar =
     Utils.$(".sidebar");
 
-if (mobileMenuButton && sidebar) {
+const mobileNavBackdrop =
+    Utils.$("#mobileNavBackdrop");
+
+function openMobileNavigation() {
+
+    if (!sidebar || !mobileNavBackdrop) return;
+
+    sidebar.classList.add("mobile-open");
+
+    mobileNavBackdrop.classList.add("active");
+
+}
+
+function closeMobileNavigation() {
+
+    if (!sidebar || !mobileNavBackdrop) return;
+
+    sidebar.classList.remove("mobile-open");
+
+    mobileNavBackdrop.classList.remove("active");
+
+}
+
+if (mobileMenuButton) {
 
     mobileMenuButton.addEventListener("click", () => {
 
-        sidebar.classList.toggle("mobile-open");
+        if (sidebar.classList.contains("mobile-open")) {
+
+            closeMobileNavigation();
+
+        } else {
+
+            openMobileNavigation();
+
+        }
 
     });
 
 }
+
+if (mobileNavBackdrop) {
+
+    mobileNavBackdrop.addEventListener(
+        "click",
+        closeMobileNavigation
+    );
+
+}
+
 const mobileNavItems =
     Utils.$$(".nav-item");
 
@@ -213,7 +255,7 @@ mobileNavItems.forEach(item => {
 
         if (window.innerWidth <= 640) {
 
-            sidebar.classList.remove("mobile-open");
+            closeMobileNavigation();
 
         }
 
