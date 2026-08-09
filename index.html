@@ -519,6 +519,181 @@ Create
 </div>
 
 </div>
+<!-- ===========================
+     ADD RESOURCE MODAL
+============================ -->
+
+<!-- ===========================
+     RESOURCE MODAL
+=========================== -->
+
+<div
+    id="resourceModal"
+    class="hidden fixed inset-0 z-50 items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+
+    <div class="w-full max-w-lg rounded-2xl bg-zinc-900 border border-zinc-800 shadow-2xl">
+
+        <!-- Header -->
+
+        <div class="flex items-center justify-between px-6 py-5 border-b border-zinc-800">
+
+            <h2 class="text-xl font-bold">
+
+                <span id="resourceModalTitle">
+                    Add Resource
+                </span>
+
+            </h2>
+
+        </div>
+
+        <!-- Form -->
+
+        <div class="p-6 space-y-5">
+
+            <input
+                type="hidden"
+                id="editingResourceId">
+
+            <!-- Title -->
+
+            <div>
+
+                <label
+                    for="resourceTitle"
+                    class="block text-sm font-medium text-zinc-300 mb-2">
+
+                    Title
+
+                </label>
+
+                <input
+                    id="resourceTitle"
+                    type="text"
+                    placeholder="e.g. Introduction to Logic"
+                    class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            </div>
+
+            <!-- Resource Type -->
+
+            <div>
+
+                <label
+                    for="resourceType"
+                    class="block text-sm font-medium text-zinc-300 mb-2">
+
+                    Resource Type
+
+                </label>
+
+                <select
+                    id="resourceType"
+                    class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+                    <option value="pdf">PDF</option>
+                    <option value="youtube">YouTube</option>
+                    <option value="website">Website</option>
+                    <option value="book">Book</option>
+                    <option value="ppt">PPT</option>
+                    <option value="drive">Drive</option>
+                    <option value="other">Other</option>
+
+                </select>
+
+            </div>
+
+            <!-- URL -->
+
+            <div>
+
+                <label
+                    for="resourceUrl"
+                    class="block text-sm font-medium text-zinc-300 mb-2">
+
+                    URL
+
+                </label>
+
+                <input
+                    id="resourceUrl"
+                    type="url"
+                    placeholder="https://..."
+                    class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            </div>
+
+            <!-- Description -->
+
+            <div>
+
+                <label
+                    for="resourceDescription"
+                    class="block text-sm font-medium text-zinc-300 mb-2">
+
+                    Description
+
+                </label>
+
+                <textarea
+                    id="resourceDescription"
+                    rows="3"
+                    placeholder="Brief description of this resource..."
+                    class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-4 py-3 text-white placeholder-zinc-500 resize-none focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+
+            </div>
+
+            <!-- Tags -->
+
+            <div>
+
+                <label
+                    for="resourceTags"
+                    class="block text-sm font-medium text-zinc-300 mb-2">
+
+                    Tags
+
+                </label>
+
+                <input
+                    id="resourceTags"
+                    type="text"
+                    placeholder="e.g. logic, exam, important"
+                    class="w-full rounded-xl bg-zinc-800 border border-zinc-700 px-4 py-3 text-white placeholder-zinc-500 focus:outline-none focus:ring-2 focus:ring-blue-500">
+
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+
+        <div class="flex justify-end gap-3 px-6 py-5 border-t border-zinc-800">
+
+            <button
+                id="cancelResource"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-300 font-medium transition-colors">
+
+                Cancel
+
+            </button>
+
+            <button
+                id="saveResource"
+                type="button"
+                class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors">
+
+                <span id="saveResourceText">
+                    Add Resource
+                </span>
+
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
 <script src="config.js"></script>
 
 <script src="core/appState.js"></script>
@@ -526,6 +701,7 @@ Create
 <script src="core/utils.js"></script>
 
 <script src="modules/subjects.js"></script>
+<script src="modules/resources.js"></script>
 <script src="modules/workspace.js"></script>
 <script src="modules/attendance.js"></script>
 
