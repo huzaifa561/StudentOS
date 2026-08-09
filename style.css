@@ -535,3 +535,47 @@ body{
     }
 
 }
+/* ======================================================
+   Mobile Navigation
+   Sprint 2
+====================================================== */
+
+.mobile-menu-button {
+    display: none;
+}
+
+@media (max-width: 640px) {
+
+    .mobile-menu-button {
+        display: flex;
+    }
+
+    .sidebar {
+        display: none !important;
+
+        position: fixed;
+        z-index: 1000;
+
+        top: 0;
+        left: 0;
+        bottom: 0;
+
+        width: min(82vw, 320px);
+
+        padding: 20px 16px;
+
+        background: #18181b;
+
+        border-right: 1px solid rgba(255,255,255,.08);
+
+        box-shadow:
+            15px 0 45px rgba(0,0,0,.55);
+
+        overflow-y: auto;
+    }
+
+    .sidebar.mobile-open {
+        display: flex !important;
+    }
+
+}
