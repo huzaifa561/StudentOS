@@ -1,0 +1,10 @@
+<resources>
+ <color name="blue">#5074ef</color>
+ <style name="Theme" parent="@android:style/Theme.Material.NoActionBar">
+  <item name="android:fontFamily">sans</item>
+  <item name="android:windowBackground">#101219</item>
+  <item name="android:statusBarColor">#101219</item>
+  <item name="android:navigationBarColor">#101219</item>
+  <item name="android:colorAccent">@color/blue</item>
+ </style>
+</resources>

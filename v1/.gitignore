@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.local/
+*.keystore
+*.jks
+*.p12
+*.pem
+*.apk
+*.aab
+*.idsig
+*.env*
+*.log
+StudentOS-*.json
+.DS_Store
+/public/ridge.svg
